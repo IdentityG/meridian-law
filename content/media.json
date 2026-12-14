@@ -1,0 +1,19 @@
+{
+  "photos": {
+    "hero": {"id":"29253513","credit":"Matheus Bertelli","page":"https://www.pexels.com/photo/modern-architectural-design-with-glass-facade-29253513/","alt":"Architectural geometry of a modern glass building"},
+    "team": {"id":"5668835","credit":"Sora Shimazaki","page":"https://www.pexels.com/photo/professional-diverse-colleagues-talking-about-work-in-modern-office-5668835/","alt":"Stock photograph of legal professionals discussing documents"},
+    "corporate": {"id":"5673492","credit":"Sora Shimazaki","page":"https://www.pexels.com/photo/multiethnic-colleagues-shaking-hands-in-law-office-5673492/","alt":"Professionals reaching an agreement in a meeting"},
+    "disputes": {"id":"6077447","credit":"KATRIN BOLOVTSOVA","page":"https://www.pexels.com/photo/judge-signing-on-the-papers-6077447/","alt":"Legal documents and a gavel on a desk"},
+    "employment": {"id":"5668508","credit":"Sora Shimazaki","page":"https://www.pexels.com/photo/black-businesswoman-surrendering-report-to-colleague-5668508/","alt":"Two professionals reviewing a report"},
+    "property": {"id":"33719839","credit":"Zulfugar Karimov","page":"https://www.pexels.com/photo/modern-glass-facade-of-urban-highrise-building-33719839/","alt":"Modern building with a geometric glass facade"},
+    "intellectual": {"id":"7841451","credit":"RDNE Stock project","page":"https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-contract-7841451/","alt":"A person highlighting provisions of a contract"},
+    "private": {"id":"8152740","credit":"Pavel Danilyuk","page":"https://www.pexels.com/photo/a-client-talking-to-a-client-8152740/","alt":"A client discussing documents with a legal professional"},
+    "contracts": {"id":"7875949","credit":"Kaboompics","page":"https://www.pexels.com/photo/a-contract-over-a-book-in-a-desk-7875949/","alt":"Legal documents and books on an office desk"},
+    "consultation": {"id":"8730759","credit":"Mikhail Nilov","page":"https://www.pexels.com/photo/a-lawyer-looking-to-the-contract-8730759/","alt":"A professional carefully reviewing legal documents"},
+    "business": {"id":"7876088","credit":"Kaboompics","page":"https://www.pexels.com/photo/book-and-binder-on-a-desk-7876088/","alt":"Legal books and files on a desk"}
+  },
+  "films": {
+    "architecture": {"id":"2994185","credit":"Tom Fisk","page":"https://www.pexels.com/video/tilt-shot-of-the-facade-of-a-modern-building-with-glass-exterior-2994185/","poster":"hero"},
+    "counsel": {"id":"8731198","credit":"Mikhail Nilov","page":"https://www.pexels.com/video/a-businessman-talking-to-his-lawyer-while-sitting-at-a-table-8731198/","poster":"team"}
+  }
+}

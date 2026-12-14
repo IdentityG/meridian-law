@@ -1,0 +1,8 @@
+PASS: First-visit loader, live counter and brand mark
+PASS: Hero zoom and orbit respond to scroll
+PASS: Pinned horizontal gallery and continuous scroll-linked translation
+PASS: Scroll-selected chapter 03 with visual and counter
+PASS: Scale-out, two-panel curtain, route commit and scale-in
+PASS: Localized route transition without replaying first-visit loader
+PASS: Back navigation retains routing
+No browser JavaScript errors.

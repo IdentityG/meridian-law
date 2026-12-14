@@ -1,0 +1,1 @@
+PASS: 12 home page / viewport combinations, reduced motion and no horizontal overflow.

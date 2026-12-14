@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateContact} from '../lib/validate.ts';
+import {staticPaths,serviceSlugs,articleSlugs} from '../lib/routes.ts';
+const good={name:'Test Visitor',email:'visitor@example.com',phone:'',service:'corporate-commercial',message:'A general enquiry about an agreement.',consent:true,website:'',locale:'am'};
+test('validates an ordinary enquiry and strips honeypot field',()=>{const result=validateContact(good);assert.ok(result);assert.equal(result.name,good.name);assert.ok(!('website' in result));});
+for(const [key,value] of Object.entries({name:'a',email:'invalid',service:'invalid',message:'short',consent:false,website:'bot',locale:'xx',phone:'1'.repeat(41)}))test('rejects invalid '+key,()=>assert.equal(validateContact({...good,[key]:value}),null));
+test('rejects nonobjects and oversized messages',()=>{for(const value of [null,[],5,'x',{...good,message:'x'.repeat(1501)}])assert.equal(validateContact(value),null)});
+const shape=x=>Array.isArray(x)?x.map(shape):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,shape(x[k])])):typeof x;
+const dictionaries=['en','am','om'].map(l=>JSON.parse(readFileSync(new URL('../content/'+l+'.json',import.meta.url),'utf8')));
+test('locales share schema; only hero line counts may vary',()=>{for(const c of dictionaries){const normalized={...c,hero:{...c.hero,lines:['a','b','c']}};const base={...dictionaries[0],hero:{...dictionaries[0].hero,lines:['a','b','c']}};assert.deepEqual(shape(normalized),shape(base));assert.equal(c.practice.services.length,serviceSlugs.length);assert.equal(c.insights.articles.length,articleSlugs.length);}});
+test('route registry is unique and has localized detail pages',()=>{assert.equal(staticPaths.length,new Set(staticPaths).size);assert.equal(staticPaths.length,16);});

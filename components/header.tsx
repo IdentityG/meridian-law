@@ -1,0 +1,19 @@
+'use client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+import {ArrowUpRight, ChevronDown, Globe2, Menu, X} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import {firm,languageNames,locales,urlFor,type Locale} from '@/lib/config';
+import type {Copy} from '@/lib/content';
+export function Mark({className=''}:{className?:string}){return <svg className={className} aria-hidden="true" viewBox="0 0 48 48" fill="none"><path d="M3 44V4h8l13 21L37 4h8v40h-8V17L24 37 11 17v27H3Z" fill="currentColor"/><path d="M21 44h6" stroke="currentColor" strokeWidth="3"/></svg>}
+export function Brand({locale}:{locale:Locale}){return <Link href={urlFor(locale)} className="brand" aria-label={firm.name}><Mark/><span><span className="brand-name">{firm.short}</span><span className="brand-sub">{locale==='am'?'የሕግ ጽሕፈት ቤት':locale==='om'?'WAAJJIRA SEERAA':'LAW OFFICE'}</span></span></Link>}
+export function Header({locale,nav}:{locale:Locale,nav:Copy['nav']}){
+ const pathname=usePathname()||urlFor(locale), path=pathname.split('/').filter(Boolean).slice(1).join('/');
+ const [open,setOpen]=useState(false);const [language,setLanguage]=useState(false);const toggle=useRef<HTMLButtonElement>(null);const panel=useRef<HTMLDivElement>(null);const langRef=useRef<HTMLDivElement>(null);
+ const navs=[['about',nav.about],['practice',nav.practice],['approach',nav.approach],['insights',nav.insights]];
+ useEffect(()=>{setOpen(false);setLanguage(false)},[pathname]);
+ useEffect(()=>{if(open)panel.current?.querySelector('a')?.focus()},[open]);
+ useEffect(()=>{if(!open&&!language)return;function key(e:KeyboardEvent){if(e.key==='Escape'){if(language){setLanguage(false);langRef.current?.querySelector('button')?.focus()}else{setOpen(false);toggle.current?.focus()}}}function outside(e:PointerEvent){if(language&&!langRef.current?.contains(e.target as Node))setLanguage(false);if(open&&!panel.current?.contains(e.target as Node)&&!toggle.current?.contains(e.target as Node)&&!langRef.current?.contains(e.target as Node))setOpen(false)}document.addEventListener('keydown',key);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside)}},[open,language]);
+ const links=navs.map(([p,t])=><Link key={p} href={urlFor(locale,p)} aria-current={path===p||path.startsWith(p+'/')?'page':undefined} className="nav-link">{t}</Link>);
+ return <header className={"site-header "+(open?"menu-is-open":"")}><div className="header-inner"><Brand locale={locale}/><nav aria-label={nav.menu} className="desktop-nav">{links}</nav><div className="header-actions"><div ref={langRef} className="language"><button className="language-button" type="button" aria-expanded={language} aria-label={nav.language} onClick={()=>{setOpen(false);setLanguage(!language)}}><Globe2 size={16}/><span>{locale.toUpperCase()}</span><ChevronDown size={13}/></button>{language&&<div className="language-popover">{locales.map(l=><Link key={l} hrefLang={l} lang={l} href={urlFor(l,path)} aria-current={l===locale?'true':undefined}>{languageNames[l]}<span>{l.toUpperCase()}</span></Link>)}</div>}</div><Link className="header-cta" href={urlFor(locale,'contact')}>{nav.contact}<ArrowUpRight size={16}/></Link><button ref={toggle} type="button" className="mobile-toggle select-none" aria-label={open?nav.close:nav.menu} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>{setLanguage(false);setOpen(!open)}}>{open?<X size={24}/>:<Menu size={24}/>}</button></div></div>{open&&<div ref={panel} id="mobile-nav" className="mobile-nav"><nav aria-label={nav.menu}>{links}<Link className="nav-link" href={urlFor(locale,'profile')}>{nav.profile}</Link><Link className="button button-dark" href={urlFor(locale,'contact')}>{nav.consult}<ArrowUpRight size={18}/></Link></nav></div>}<div className="site-progress" aria-hidden="true"><span data-site-progress/></div></header>
+}

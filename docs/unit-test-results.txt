@@ -1,0 +1,90 @@
+
+> meridian-law-office@2.0.0 test
+> node --experimental-strip-types --disable-warning=ExperimentalWarning --test scripts/*.test.mjs
+
+TAP version 13
+# (node:6391) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/meridian-law-motion/lib/routes.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/meridian-law-motion/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: validates an ordinary enquiry and strips honeypot field
+ok 1 - validates an ordinary enquiry and strips honeypot field
+  ---
+  duration_ms: 0.920365
+  type: 'test'
+  ...
+# Subtest: rejects invalid name
+ok 2 - rejects invalid name
+  ---
+  duration_ms: 0.147081
+  type: 'test'
+  ...
+# Subtest: rejects invalid email
+ok 3 - rejects invalid email
+  ---
+  duration_ms: 0.107813
+  type: 'test'
+  ...
+# Subtest: rejects invalid service
+ok 4 - rejects invalid service
+  ---
+  duration_ms: 0.068844
+  type: 'test'
+  ...
+# Subtest: rejects invalid message
+ok 5 - rejects invalid message
+  ---
+  duration_ms: 0.063786
+  type: 'test'
+  ...
+# Subtest: rejects invalid consent
+ok 6 - rejects invalid consent
+  ---
+  duration_ms: 0.062875
+  type: 'test'
+  ...
+# Subtest: rejects invalid website
+ok 7 - rejects invalid website
+  ---
+  duration_ms: 0.051568
+  type: 'test'
+  ...
+# Subtest: rejects invalid locale
+ok 8 - rejects invalid locale
+  ---
+  duration_ms: 0.154583
+  type: 'test'
+  ...
+# Subtest: rejects invalid phone
+ok 9 - rejects invalid phone
+  ---
+  duration_ms: 0.215505
+  type: 'test'
+  ...
+# Subtest: rejects nonobjects and oversized messages
+ok 10 - rejects nonobjects and oversized messages
+  ---
+  duration_ms: 0.406702
+  type: 'test'
+  ...
+# Subtest: locales share schema; only hero line counts may vary
+ok 11 - locales share schema; only hero line counts may vary
+  ---
+  duration_ms: 2.584199
+  type: 'test'
+  ...
+# Subtest: route registry is unique and has localized detail pages
+ok 12 - route registry is unique and has localized detail pages
+  ---
+  duration_ms: 0.095925
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.323402
